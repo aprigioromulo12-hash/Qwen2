@@ -1,0 +1,6 @@
+{
+  "name": "NOCT — Cérebro Real & Central Servido",
+  "description": "Assistente conversacional NOCT com Memória Viva, busca na web em tempo real e diretório unificado Servido para 28 buscadores e plataformas de IA.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
