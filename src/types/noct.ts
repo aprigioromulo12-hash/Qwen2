@@ -48,4 +48,49 @@ export interface NoctConfig {
   autoSpeak: boolean;
 }
 
-export type WorkspaceTab = 'chat' | 'servido' | 'memory' | 'settings';
+export type WorkspaceTab = 'chat' | 'bridge' | 'servido' | 'memory' | 'settings';
+
+export type AgentId = 'noct' | 'alababa' | 'javis' | 'frederico' | string;
+
+export interface BridgeAgent {
+  id: AgentId;
+  name: string;
+  role: string;
+  platform: string;
+  packageId: string;
+  version?: string;
+  capabilities: string[];
+  lastSeen: number | null;
+  source: 'server' | 'apk-live' | 'apk-awaiting';
+  online: boolean;
+}
+
+export interface BridgeMessage {
+  id: string;
+  from: AgentId;
+  to: AgentId;
+  type: 'chat' | 'task' | 'relay' | 'sync';
+  origin: 'apk-live' | 'web-console' | 'server-relay';
+  text: string;
+  replyTo?: string;
+  model?: string;
+  timestamp: number;
+  readBy: string[];
+}
+
+export interface SharedMemoryFact {
+  id: string;
+  author: string;
+  text: string;
+  tag: string;
+  createdAt: number;
+}
+
+export interface BridgeStatusResponse {
+  agents: BridgeAgent[];
+  messages: BridgeMessage[];
+  sharedMemory: SharedMemoryFact[];
+  serverTime: number;
+  tokenRequired: boolean;
+}
+

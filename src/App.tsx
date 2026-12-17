@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { BridgeHub } from './components/BridgeHub';
 import { ChatWorkspace } from './components/ChatWorkspace';
 import { CommandSidebar } from './components/CommandSidebar';
 import { MemoryManager } from './components/MemoryManager';
@@ -387,6 +388,10 @@ export default function App() {
               onSendToServido={handleSendToServido}
             />
           </>
+        )}
+
+        {activeTab === 'bridge' && (
+          <BridgeHub personaName={config.personaName || 'Faixa'} />
         )}
 
         {activeTab === 'servido' && (

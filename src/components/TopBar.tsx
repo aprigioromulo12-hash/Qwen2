@@ -10,6 +10,7 @@ interface TopBarProps {
 
 const NAV_ITEMS: Array<{ id: WorkspaceTab; label: string }> = [
   { id: 'chat', label: 'Conversa' },
+  { id: 'bridge', label: 'Ponte' },
   { id: 'servido', label: 'Servido' },
   { id: 'memory', label: 'Memória Viva' },
   { id: 'settings', label: 'Preferências' },
